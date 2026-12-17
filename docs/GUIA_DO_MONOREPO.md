@@ -141,7 +141,7 @@ Next, o `page.tsx` só reexporta a página de `src/paginas`. As regras completas
 
 ### 8. CI (`.github/workflows/ci.yml`)
 
-- No **PR**: syncpack, estrutura dos componentes, mais lint, tipos, testes e build **só do que mudou** em relação à branch de destino.
+- No **PR**: syncpack, estrutura dos componentes, ausência de comentários, mais lint, tipos, testes e build **só do que mudou** em relação à branch de destino.
 - Na **`main`**: tudo.
 - **Cache remoto do Turbo:** configure no GitHub o secret `TURBO_TOKEN` e a variável `TURBO_TEAM`. Sem eles o CI funciona, só que mais lento.
 
