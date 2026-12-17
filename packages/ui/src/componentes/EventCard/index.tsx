@@ -12,7 +12,6 @@ export type EventCardProps = {
   link?: ElementType<LinkProps>;
 };
 
-/** Card de evento: capa com a categoria, data em destaque, local e preço. link permite usar o Link do Next/React Router. */
 export function EventCard({ evento, href, link: Link = 'a' }: EventCardProps) {
   const { data, preco, local, outrasDatas, capa, mostrarVendendoRapido } = useEventCard(evento);
   return (

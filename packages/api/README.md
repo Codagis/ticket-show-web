@@ -45,5 +45,6 @@ pnpm --filter @ticketshow/api exec node scripts/contrato.mjs baixar ../../../tic
 pnpm --filter @ticketshow/api gerar                                    # gera src/gerado/schema.d.ts
 ```
 
-`openapi/openapi.json` e `src/gerado/schema.d.ts` ficam no repositório (o build não depende da API no ar). O `test`
+Os tipos são gerados sem comentários (norma do projeto); a descrição de cada campo está no contrato e no Swagger
+(`/v1/docs`). `openapi/openapi.json` e `src/gerado/schema.d.ts` ficam no repositório (o build não depende da API no ar). O `test`
 falha se os tipos gerados não baterem com o contrato.

@@ -17,7 +17,8 @@
     "deps:fix": "syncpack fix",
     "storybook": "pnpm --filter @ticketshow/ui storybook",
     "build-storybook": "turbo run build-storybook",
-    "estrutura": "node scripts/verificar-estrutura.mjs"
+    "estrutura": "node scripts/verificar-estrutura.mjs",
+    "comentarios": "node scripts/verificar-comentarios.mjs"
   },
   "devDependencies": {
     "turbo": "2.11.16",

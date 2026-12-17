@@ -14,7 +14,6 @@ export type PlanViewerProps = {
   downloadUrl?: string;
 };
 
-/** Visualizador da planta do local: imagem com zoom e giro, ou PDF embutido. Recebe a URL já pronta (ex.: pré-assinada). */
 export function PlanViewer({ src, kind, title, subtitle, note, downloadUrl }: PlanViewerProps) {
   const v = usePlanViewer(kind);
   return (

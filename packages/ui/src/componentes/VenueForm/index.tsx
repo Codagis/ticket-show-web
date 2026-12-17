@@ -14,7 +14,6 @@ export type VenueFormProps = {
   onFechar: () => void;
 };
 
-/** Cadastro de local e envio da planta. Só desenha e valida: o envio de verdade é o onEnviar de quem usa. */
 export function VenueForm({ modo, inicial, onEnviar, onFechar }: VenueFormProps) {
   const { seletor, ...f } = useVenueForm({ modo, inicial, onEnviar });
   return (

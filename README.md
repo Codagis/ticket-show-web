@@ -51,6 +51,7 @@ A API e a infraestrutura (Keycloak, Mailpit, simulador de pagamento) sobem pelo 
 | `pnpm turbo run build --filter="...[origin/main]"` | Só o que mudou desde a `main` (e quem depende disso) |
 | `pnpm e2e` | Playwright contra os apps rodando (`pnpm dev`); na primeira vez: `pnpm --filter @ticketshow/e2e exec playwright install chromium` |
 | `pnpm deps:check` / `deps:fix` | Confere/corrige versões alinhadas e exatas (syncpack) |
+| `pnpm comentarios` | Falha se houver comentário no código (normas, secção 4.1) |
 | `pnpm estrutura` | Confere a estrutura de componentes e páginas (pasta com `index.tsx`, `container.ts`, `style.css`) |
 | `pnpm storybook` / `pnpm build-storybook` | Storybook do design system (`packages/ui`) em http://localhost:6006 |
 

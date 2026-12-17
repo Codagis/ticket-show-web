@@ -1,6 +1,3 @@
-// Normas do front (docs/NORMAS_DE_DESENVOLVIMENTO.md, secção 2): todo componente e toda página é uma pasta com
-// index.tsx (HTML), container.ts (states, funções e lógica) e style.css (CSS). As rotas do Next (app/**/page.tsx)
-// só reexportam a página de src/paginas. Uso: pnpm estrutura
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 

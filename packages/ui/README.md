@@ -14,15 +14,21 @@ No CSS de entrada do app:
 @import '@ticketshow/ui/styles.css';
 ```
 
-Esse arquivo traz as variáveis dos tokens. O CSS de cada componente está no `style.css` da pasta dele e entra no
-app sozinho quando o componente é importado. O tema do login do Keycloak usa `@ticketshow/ui/keycloak.css` (CSS
-puro, ver o comentário no arquivo).
+Esse arquivo traz as variáveis dos tokens e a base do Tailwind. O CSS de cada componente está no `style.css` da
+pasta dele e entra no app sozinho quando o componente é importado.
+
+**Tema do login (Keycloak):** `@ticketshow/ui/keycloak.css` é CSS puro (sem Tailwind) para o tema `keycloak.v2`
+(variáveis do PatternFly). O tema do RNF-16 copia o arquivo para `theme/<nome>/login/resources/css/` e o declara em
+`theme.properties` com `parent=keycloak.v2` e `styles=css/keycloak.css`.
 
 ## Componentes
 
 Button, Campo (rótulo, dica e erro), Input, Textarea, Select, Seg, Switch, Modal, Drawer, Toast, Tag, Tabs, Pager, SearchBox, Kpi, EmptyState,
 Skeleton, Bars, ProgressBar, EventCard, EventSections, VenueForm, PlanViewer.
 
+- `Toast`: mantenha o componente montado e troque só o `text`; assim o leitor de tela anuncia cada aviso.
+- `VenueForm` tem 3 modos: `novo` (dados + planta), `planta` (só uma nova planta) e `dados` (só nome, endereço e
+  cidade).
 - Componentes só desenham: nada aqui chama a API. `VenueForm` entrega os dados em `onEnviar`; `PlanViewer` recebe
   a URL do arquivo; `EventCard` aceita o `Link` do Next/React Router em `link`.
 - Acessibilidade: tudo usável por teclado (Modal/Drawer prendem o foco, fecham no Esc e devolvem o foco; Tabs com

@@ -1,8 +1,3 @@
-/*
- * Tema do login (Keycloak, tema keycloak.v2 / PatternFly) com as cores e fontes do Ticket Show.
- * CSS puro, sem Tailwind: o tema do RNF-16 copia este arquivo para theme/<nome>/login/resources/css
- * e o declara em theme.properties (styles=css/keycloak.css, parent=keycloak.v2).
- */
 :root {
   --ts-accent: #2f4be0;
   --ts-ink: #16161a;

@@ -7,7 +7,6 @@ export type OpcoesDeRepeticao = {
 
 const pausa = (ms: number) => new Promise<void>((pronto) => setTimeout(pronto, ms));
 
-/** fetch que repete só GET e só em 502/503/504, com espera crescente (300 ms, 900 ms…). */
 export function fetchComRepeticao(base: typeof fetch, { tentativas = 2, esperar = pausa }: OpcoesDeRepeticao = {}): (pedido: Request) => Promise<Response> {
   return async (pedido) => {
     const repetivel = pedido.method.toUpperCase() === 'GET';

@@ -5,7 +5,6 @@ import './style.css';
 
 export type CampoProps = CampoBaseProps & { id: string; children: ReactNode };
 
-/** Moldura dos campos de formulário: rótulo ligado ao controle, dica e mensagem de erro. */
 export function Campo({ id, label, hint, error, children }: CampoProps) {
   return (
     <div className="ts-campo">

@@ -1,6 +1,3 @@
-# CI do front (RNF-06): lint, tipos, testes e build só do que mudou em relação à branch de destino do PR,
-# com o cache remoto do Turborepo. Configure no GitHub o secret TURBO_TOKEN e a variável TURBO_TEAM
-# (sem eles o cache fica só local e tudo continua funcionando).
 name: ci
 
 on:
@@ -37,6 +34,8 @@ jobs:
         run: pnpm deps:check
       - name: Estrutura dos componentes (pasta com index.tsx, container.ts e style.css)
         run: pnpm estrutura
+      - name: Sem comentários no código
+        run: pnpm comentarios
       - name: Só o que mudou no PR
         if: github.event_name == 'pull_request'
         run: pnpm turbo run lint typecheck test build build-storybook --filter="...[origin/${{ github.base_ref }}]"

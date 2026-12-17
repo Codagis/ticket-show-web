@@ -12,7 +12,6 @@ export type PagerProps = {
   dark?: boolean;
 };
 
-/** Paginação: "Mostrando 26–50 de 312" + Anterior / páginas / Próxima. Com uma página só, mostra só o total. */
 export function Pager({ page, pages, total, size, onPage, label = 'itens', dark = false }: PagerProps) {
   const { umaPagina, vazio, de, ate, numeros, pulo } = usePager({ page, pages, total, size });
   if (vazio) {

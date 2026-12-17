@@ -11,7 +11,6 @@ export type TabsProps = {
   children?: ReactNode;
 };
 
-/** Abas com navegação por setas, Home e End (padrão WAI-ARIA); o conteúdo da aba ativa vai em children. */
 export function Tabs({ label, tabs, value, onChange, children }: TabsProps) {
   const { base, temPainel, tecla } = useTabs({ tabs, onChange, children });
   return (

@@ -8,9 +8,7 @@ import { fetchComRepeticao, type OpcoesDeRepeticao } from './repeticao';
 export type ClienteApi<Caminhos extends object = paths> = Client<Caminhos>;
 
 export type OpcoesDoCliente = OpcoesDeRepeticao & {
-  /** Ex.: http://localhost:8081 (as rotas do contrato já começam com /v1). */
   baseUrl: string;
-  /** Token de acesso atual; vem do @ticketshow/auth (RNF-14). Sem token, a chamada vai sem Authorization. */
   obterToken?: (() => string | null | undefined | Promise<string | null | undefined>) | undefined;
   fetch?: typeof fetch;
 };
@@ -45,10 +43,6 @@ function cabecalhos(obterToken: OpcoesDoCliente['obterToken']): Middleware {
   };
 }
 
-/**
- * Cliente tipado pelo contrato: rotas, parâmetros, corpos e respostas vêm de src/gerado/schema.d.ts. Toda resposta
- * de erro vira exceção ErroApi (o `error` do openapi-fetch nunca chega preenchido), o que serve direto ao TanStack Query.
- */
 export function criarClienteApi<Caminhos extends object = paths>({ baseUrl, obterToken, fetch: base = globalThis.fetch, ...repeticao }: OpcoesDoCliente): ClienteApi<Caminhos> {
   const cliente = createClient<Caminhos>({ baseUrl, fetch: fetchComRepeticao((...args) => base(...args), repeticao) });
   cliente.use(cabecalhos(obterToken));

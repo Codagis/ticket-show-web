@@ -10,7 +10,6 @@ export function focaveis(raiz: HTMLElement): HTMLElement[] {
   return Array.from(raiz.querySelectorAll<HTMLElement>(SELETOR)).filter((el) => !el.hasAttribute('hidden'));
 }
 
-/** Prende o foco dentro da caixa enquanto ela está aberta, fecha no Esc e devolve o foco ao sair. */
 export function useCaixaDeDialogo(caixa: RefObject<HTMLElement | null>, onFechar: () => void): void {
   const fechar = useRef(onFechar);
   useEffect(() => {

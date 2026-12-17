@@ -1,21 +1,16 @@
-// Contrato da API (OpenAPI do ticket-show-ms) → tipos TypeScript.
-//   baixar     copia o contrato para openapi/openapi.json. Origem: argumento ou OPENAPI_URL (padrão: API local em
-//              http://localhost:8081/v1/openapi.json); aceita URL ou caminho de arquivo
-//              (ex.: ../../../ticket-show-ms/target/openapi.json, gerado pelos testes do back).
-//   gerar      gera src/gerado/schema.d.ts a partir de openapi/openapi.json.
-//   verificar  falha se src/gerado/schema.d.ts não bate com openapi/openapi.json (roda no test/CI).
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 import openapiTS, { astToString } from 'openapi-typescript';
+import ts from 'typescript';
 
 const CONTRATO = resolve('openapi/openapi.json');
 const TIPOS = resolve('src/gerado/schema.d.ts');
-const CABECALHO = '// Gerado por `pnpm --filter @ticketshow/api gerar` a partir de openapi/openapi.json. Não editar à mão.\n\n';
 
 async function gerarTexto() {
   const ast = await openapiTS(new URL(`file://${CONTRATO}`));
-  return CABECALHO + astToString(ast);
+  const fonte = ts.createSourceFile('schema.d.ts', astToString(ast), ts.ScriptTarget.Latest, false, ts.ScriptKind.TS);
+  return ts.createPrinter({ removeComments: true }).printFile(fonte);
 }
 
 async function baixar(origem) {

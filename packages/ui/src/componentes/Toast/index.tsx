@@ -1,7 +1,6 @@
 import { useToast } from './container';
 import './style.css';
 
-/** Aviso rápido. Mantenha o componente montado e troque só o texto: o leitor de tela anuncia a mudança. */
 export function Toast({ text }: { text: string }) {
   const { visivel } = useToast(text);
   return (

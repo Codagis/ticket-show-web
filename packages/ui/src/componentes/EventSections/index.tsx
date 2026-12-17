@@ -1,7 +1,6 @@
 import { linhas, useEventSections, type SecaoEvento } from './container';
 import './style.css';
 
-/** Seções da página do evento como o participante vê: texto, programação, atrações, perguntas e itens. */
 export function EventSections({ sections }: { sections: SecaoEvento[] }) {
   const { visiveis } = useEventSections(sections);
   return (

@@ -15,7 +15,6 @@ export type DrawerProps = {
   header?: ReactNode;
 };
 
-/** Painel lateral de detalhes. Abas, se houver, vão em header (use o componente Tabs). */
 export function Drawer({ title, onClose, children, subtitle, tag, header }: DrawerProps) {
   const { caixa, tituloId } = useDrawer(onClose);
   return (

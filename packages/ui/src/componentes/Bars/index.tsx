@@ -9,7 +9,6 @@ export type BarsProps = {
   format?: (value: number, index: number) => string;
 };
 
-/** Gráfico de barras simples; a última barra fica em destaque. description é lido pelo leitor de tela. */
 export function Bars({ values, description, labels, height = 170, format = (v) => String(v) }: BarsProps) {
   const { barras, area } = useBars({ values, height });
   return (

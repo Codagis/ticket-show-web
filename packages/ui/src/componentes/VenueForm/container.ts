@@ -9,7 +9,6 @@ export const TAMANHO_MAXIMO_DA_PLANTA = 15 * 1024 * 1024;
 
 export type DadosDoLocal = { nome: string; endereco: string; cidade: string; observacoes: string };
 
-/** novo: dados + planta · planta: só uma nova planta · dados: só nome, endereço e cidade. */
 export type ModoDoFormulario = 'novo' | 'planta' | 'dados';
 
 const TITULOS: Record<ModoDoFormulario, string> = { novo: 'Novo local', planta: 'Enviar nova planta', dados: 'Dados do local' };

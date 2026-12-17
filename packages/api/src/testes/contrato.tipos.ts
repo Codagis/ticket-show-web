@@ -1,13 +1,12 @@
 import type { ApiProblem, CodigoDeErro } from '../erros';
 
-const codigoDoCatalogo: CodigoDeErro = 'PEDIDO_LUGAR_OCUPADO';
+type Pertence<Valor, Conjunto> = [Valor] extends [Conjunto] ? true : false;
 
-// @ts-expect-error código fora do catálogo do back não compila
-const codigoInventado: CodigoDeErro = 'CODIGO_QUE_NAO_EXISTE';
+const codigoDoCatalogoExiste: Pertence<'PEDIDO_LUGAR_OCUPADO', CodigoDeErro> = true;
+const codigoInventadoNaoExiste: Pertence<'CODIGO_QUE_NAO_EXISTE', CodigoDeErro> = false;
+const traceIdExiste: Pertence<'traceId', keyof ApiProblem> = true;
+const campoInventadoNaoExiste: Pertence<'mensagem', keyof ApiProblem> = false;
 
 const problema: ApiProblem = { code: 'VALIDACAO', traceId: '4bf92f3577b34da6', fields: { email: 'E-mail inválido.' } };
 
-// @ts-expect-error campo que não existe no contrato não compila
-const campoInventado: ApiProblem = { code: 'VALIDACAO', traceId: 'x', mensagem: 'não existe' };
-
-export const exemplosDoContrato = [codigoDoCatalogo, codigoInventado, problema, campoInventado];
+export const exemplosDoContrato = [codigoDoCatalogoExiste, codigoInventadoNaoExiste, traceIdExiste, campoInventadoNaoExiste, problema];

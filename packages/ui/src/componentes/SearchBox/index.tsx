@@ -12,7 +12,6 @@ export type SearchBoxProps = {
   round?: boolean;
 };
 
-/** Busca com lupa: só pesquisa ao clicar na lupa ou apertar Enter, nunca a cada letra. */
 export function SearchBox({ value, onSearch, label, placeholder, round = false }: SearchBoxProps) {
   const { rascunho, mudar, enviar } = useSearchBox({ value, onSearch });
   return (

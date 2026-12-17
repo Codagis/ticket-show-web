@@ -5,7 +5,7 @@ estiver aqui prevalece sobre o «Como implementar» dos cards. O guia de uso do 
 API) está em `docs/GUIA_DO_MONOREPO.md`; as normas da API estão no `ticket-show-ms`.
 
 Sumário: 1. Stack · 2. Estrutura de componentes e páginas · 3. Onde fica cada coisa · 4. TypeScript e lint ·
-5. CSS e visual · 6. Acessibilidade · 7. Textos · 8. Integração com a API · 9. Testes · 10. Dependências ·
+4.1 Sem comentários no código · 5. CSS e visual · 6. Acessibilidade · 7. Textos · 8. Integração com a API · 9. Testes · 10. Dependências ·
 11. Git e pull requests · 12. Checklist antes do PR
 
 ---
@@ -140,15 +140,27 @@ export { default } from '@/paginas/DetalheDoEvento';
 
 - `strict`, `noUncheckedIndexedAccess` e `exactOptionalPropertyTypes` ligados (`@ticketshow/config/tsconfig`).
   Não desligue regras por arquivo.
-- Proibido `any`, `@ts-ignore`, `@ts-expect-error` sem justificativa no PR, e o operador `!` (non-null
-  assertion): trate o caso nulo.
-- ESLint estrito (`typescript-eslint` strict + regras de hooks do React). `eslint-disable` só com justificativa
-  no PR.
+- Proibido `any`, `@ts-ignore`, `@ts-expect-error` e o operador `!` (non-null assertion): trate o caso nulo.
+- ESLint estrito (`typescript-eslint` strict + regras de hooks do React), sem `eslint-disable`.
 - Nomes: componentes e páginas em PascalCase; hooks `use<Nome>`; funções, variáveis e props internas em
   português e camelCase (`formatarCentavos`, `aoSoltar`). Props de componentes do design system seguem os nomes
   usuais do React em inglês (`onClose`, `disabled`, `label`), para casar com os atributos HTML.
-- Sem comentários óbvios; um comentário de uma linha acima do componente explica o que ele faz quando o nome não
-  basta.
+
+### 4.1 Sem comentários no código
+
+**Nenhum comentário em nenhum arquivo de código do front:** `.ts`, `.tsx`, `.js`, `.mjs`, `.css`, `.yml`. Isso
+inclui JSDoc (`/** */`), comentários de linha (`//`), de bloco (`/* */`), `{/* */}` no JSX e `#` no YAML.
+
+- O código se explica pelos nomes: componente, hook, função, variável e classe CSS com nomes que dizem o que
+  fazem (`novaChaveDeIdempotencia`, `ts-pager__botao`). Se precisou de comentário, renomeie ou extraia uma função.
+- O que não cabe no nome (como usar um pacote, por que uma regra existe, passos de configuração) vai para o
+  README do pacote, para estas normas ou para o PR.
+- Diretivas também não: nada de `eslint-disable`, `@ts-ignore` nem `@ts-expect-error`. Corrija a causa; em teste de
+  tipos, use asserções de tipo (ex.: `const existe: Pertence<'traceId', keyof ApiProblem> = true;`).
+- Arquivos gerados também saem sem comentários (o gerador do `@ticketshow/api` remove as descrições do OpenAPI;
+  elas estão no Swagger). Única exceção: `next-env.d.ts`, gerado pelo Next e fora do git.
+- `pnpm comentarios` confere tudo e roda no CI; `node scripts/verificar-comentarios.mjs --remover` apaga os que
+  encontrar.
 
 ---
 
@@ -244,10 +256,12 @@ Mesmo padrão do back-end:
 - [ ] Todo componente e página novos em pasta com `index.tsx`, `container.ts` e `style.css` (`pnpm estrutura`).
 - [ ] Nenhum hook nem regra no `index.tsx`; nenhum JSX no `container.ts`; todo CSS no `style.css`.
 - [ ] Rotas do Next (`page.tsx`) só reexportam a página.
+- [ ] Nenhum comentário no código (`pnpm comentarios`).
 - [ ] Classes com prefixo `ts-`/`ts-pg-` e cores só por token.
 - [ ] Componente novo do `ui` com story e exportado no `src/index.ts`.
 - [ ] Teclado, rótulos, foco e contraste AA conferidos.
 - [ ] Textos em pt-BR; dinheiro e datas pelos formatadores do `utils`.
 - [ ] Chamadas à API só pelo `@ticketshow/api`, no container.
-- [ ] `pnpm turbo run lint typecheck test build build-storybook` e `pnpm deps:check` passando.
+- [ ] `pnpm turbo run lint typecheck test build build-storybook`, `pnpm estrutura`, `pnpm comentarios` e
+      `pnpm deps:check` passando.
 - [ ] README/guia atualizados se o modo de trabalhar mudou.

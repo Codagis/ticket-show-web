@@ -6,7 +6,6 @@ export type CampoBaseProps = { label: ReactNode; hint?: ReactNode; error?: strin
 
 type Entrada = { id?: string | undefined; hint?: ReactNode; error?: string | undefined; className?: string | undefined; tipo: string };
 
-/** Gera o id do campo, liga dica e erro pelo aria-describedby e monta as classes do controle. */
 export function useCampo({ id, hint, error, className, tipo }: Entrada) {
   const gerado = useId();
   const campoId = id ?? gerado;

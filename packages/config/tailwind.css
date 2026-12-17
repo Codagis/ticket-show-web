@@ -1,4 +1,3 @@
-/* Tokens do protótipo (cores, tipografia, raios) compartilhados por todos os apps. */
 @import 'tailwindcss';
 
 @theme static {

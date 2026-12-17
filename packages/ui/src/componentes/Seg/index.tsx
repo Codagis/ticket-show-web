@@ -8,7 +8,6 @@ export type SegProps = {
   onChange: (value: string) => void;
 };
 
-/** Botões segmentados: escolha única entre poucas opções (filtros, visões). */
 export function Seg({ label, options, value, onChange }: SegProps) {
   const { ativo, escolher } = useSeg({ value, onChange });
   return (

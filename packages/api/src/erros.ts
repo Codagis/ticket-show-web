@@ -2,10 +2,8 @@ import type { components } from './gerado/schema';
 
 export type ApiProblem = components['schemas']['ApiProblem'];
 
-/** Códigos do catálogo do back (ErrorCode) e os dois que só o front produz. */
 export type CodigoDeErro = ApiProblem['code'] | 'REDE_INDISPONIVEL' | 'RESPOSTA_INVALIDA';
 
-/** Erro de qualquer chamada à API, já no formato do contrato (RFC 9457). Decida sempre pelo code, nunca pelo texto. */
 export class ErroApi extends Error {
   readonly status: number;
   readonly code: CodigoDeErro;
@@ -26,7 +24,6 @@ export class ErroApi extends Error {
     this.traceId = dados.traceId;
   }
 
-  /** Mensagem de validação de um campo do formulário (ex.: "email" ou "itens[0].lugar"). */
   porCampo(nome: string): string | undefined {
     return this.fields[nome];
   }
