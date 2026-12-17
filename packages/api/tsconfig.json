@@ -1,0 +1,6 @@
+{
+  "extends": "@ticketshow/config/tsconfig/base.json",
+  "include": [
+    "src"
+  ]
+}

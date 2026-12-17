@@ -1,0 +1,43 @@
+# CI do front (RNF-06): lint, tipos, testes e build só do que mudou em relação à branch de destino do PR,
+# com o cache remoto do Turborepo. Configure no GitHub o secret TURBO_TOKEN e a variável TURBO_TEAM
+# (sem eles o cache fica só local e tudo continua funcionando).
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+  TURBO_TEAM: ${{ vars.TURBO_TEAM }}
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Versões alinhadas (syncpack)
+        run: pnpm deps:check
+      - name: Só o que mudou no PR
+        if: github.event_name == 'pull_request'
+        run: pnpm turbo run lint typecheck test build --filter="...[origin/${{ github.base_ref }}]"
+      - name: Tudo na main
+        if: github.event_name == 'push'
+        run: pnpm turbo run lint typecheck test build

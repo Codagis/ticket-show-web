@@ -1,0 +1,40 @@
+{
+  "$schema": "./node_modules/syncpack/schema.json",
+  "sortFirst": [
+    "name",
+    "version",
+    "private",
+    "type",
+    "packageManager",
+    "engines",
+    "exports",
+    "main",
+    "types",
+    "scripts"
+  ],
+  "semverGroups": [
+    {
+      "label": "Versões exatas em todo o monorepo",
+      "range": "",
+      "dependencies": [
+        "**"
+      ],
+      "packages": [
+        "**"
+      ]
+    }
+  ],
+  "versionGroups": [
+    {
+      "label": "Pacotes internos usam workspace:*",
+      "dependencies": [
+        "@ticketshow/**"
+      ],
+      "pinVersion": "workspace:*",
+      "dependencyTypes": [
+        "prod",
+        "dev"
+      ]
+    }
+  ]
+}

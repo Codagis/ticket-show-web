@@ -1,0 +1,22 @@
+{
+  "name": "@ticketshow/mapa-lugares",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@ticketshow/config": "workspace:*",
+    "@types/react": "19.3.4",
+    "eslint": "10.17.0",
+    "typescript": "6.0.3"
+  },
+  "peerDependencies": {
+    "react": "19.3.1"
+  }
+}

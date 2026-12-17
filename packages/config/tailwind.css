@@ -1,0 +1,25 @@
+/* Tokens do protótipo (cores, tipografia, raios) compartilhados por todos os apps. */
+@import 'tailwindcss';
+
+@theme {
+  --color-accent: #2f4be0;
+  --color-ink: #16161a;
+  --color-ink-soft: #3a3a44;
+  --color-muted: #5e5e6a;
+  --color-surface: #ffffff;
+  --color-page: #f6f6f8;
+  --color-line: #e6e6eb;
+  --color-line-strong: #d4d4dc;
+  --color-danger: #b42318;
+  --color-danger-line: #f1b8b2;
+  --font-sans: Inter, system-ui, sans-serif;
+  --radius-card: 16px;
+  --radius-input: 10px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-page);
+}

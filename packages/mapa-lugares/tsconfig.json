@@ -1,0 +1,9 @@
+{
+  "extends": "@ticketshow/config/tsconfig/react.json",
+  "include": [
+    "src"
+  ],
+  "compilerOptions": {
+    "types": []
+  }
+}

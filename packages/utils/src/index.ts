@@ -1,0 +1,1 @@
+export { formatarCentavos } from './dinheiro';
