@@ -1,0 +1,65 @@
+/*
+ * Tema do login (Keycloak, tema keycloak.v2 / PatternFly) com as cores e fontes do Ticket Show.
+ * CSS puro, sem Tailwind: o tema do RNF-16 copia este arquivo para theme/<nome>/login/resources/css
+ * e o declara em theme.properties (styles=css/keycloak.css, parent=keycloak.v2).
+ */
+:root {
+  --ts-accent: #2f4be0;
+  --ts-ink: #16161a;
+  --ts-ink-soft: #3a3a44;
+  --ts-muted: #5e5e6a;
+  --ts-page: #f6f6f8;
+  --ts-line: #e6e6eb;
+  --ts-input: #8a8a96;
+  --ts-danger: #b42318;
+  --ts-font: Inter, system-ui, sans-serif;
+  --ts-font-display: 'Space Grotesk', Inter, system-ui, sans-serif;
+
+  --pf-v5-global--primary-color--100: var(--ts-accent);
+  --pf-v5-global--primary-color--200: #2440c4;
+  --pf-v5-global--link--Color: var(--ts-accent);
+  --pf-v5-global--link--Color--hover: #2440c4;
+  --pf-v5-global--Color--100: var(--ts-ink);
+  --pf-v5-global--Color--200: var(--ts-muted);
+  --pf-v5-global--danger-color--100: var(--ts-danger);
+  --pf-v5-global--BorderColor--100: var(--ts-input);
+  --pf-v5-global--FontFamily--text: var(--ts-font);
+  --pf-v5-global--FontFamily--heading: var(--ts-font-display);
+  --pf-v5-global--BorderRadius--sm: 10px;
+
+  --pf-t--global--color--brand--default: var(--ts-accent);
+  --pf-t--global--color--brand--hover: #2440c4;
+  --pf-t--global--text--color--regular: var(--ts-ink);
+  --pf-t--global--text--color--subtle: var(--ts-muted);
+  --pf-t--global--font--family--body: var(--ts-font);
+  --pf-t--global--font--family--heading: var(--ts-font-display);
+}
+
+body,
+.login-pf body,
+.pf-v5-c-login,
+.pf-v6-c-login {
+  background: var(--ts-page);
+  color: var(--ts-ink);
+  font-family: var(--ts-font);
+}
+
+h1,
+h2,
+#kc-page-title {
+  font-family: var(--ts-font-display);
+  letter-spacing: -0.01em;
+}
+
+input[type='text'],
+input[type='email'],
+input[type='password'] {
+  border: 1px solid var(--ts-input);
+  border-radius: 10px;
+  min-height: 42px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ts-accent);
+  outline-offset: 2px;
+}

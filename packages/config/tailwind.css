@@ -8,11 +8,23 @@
   --color-muted: #5e5e6a;
   --color-surface: #ffffff;
   --color-page: #f6f6f8;
+  --color-soft: #f1f1f4;
   --color-line: #e6e6eb;
   --color-line-strong: #d4d4dc;
+  --color-input: #8a8a96;
   --color-danger: #b42318;
+  --color-danger-bg: #fdecea;
   --color-danger-line: #f1b8b2;
+  --color-success: #1e7f4f;
+  --color-success-bg: #e7f5ee;
+  --color-warning: #8a5a00;
+  --color-warning-bg: #fff4dc;
+  --color-info: #1d4ed8;
+  --color-info-bg: #eaf1fd;
+  --color-purple: #6b21a8;
+  --color-purple-bg: #f3eafd;
   --font-sans: Inter, system-ui, sans-serif;
+  --font-display: 'Space Grotesk', Inter, system-ui, sans-serif;
   --radius-card: 16px;
   --radius-input: 10px;
 }

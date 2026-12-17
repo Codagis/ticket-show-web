@@ -1,9 +1,8 @@
 {
   "extends": "@ticketshow/config/tsconfig/react.json",
   "include": [
-    "src"
-  ],
-  "compilerOptions": {
-    "types": []
-  }
+    "src",
+    ".storybook",
+    "vitest.config.ts"
+  ]
 }
