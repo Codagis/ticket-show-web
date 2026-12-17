@@ -1,0 +1,52 @@
+.ts-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ts-campo__rotulo {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-ink-soft);
+}
+
+.ts-campo__dica {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.ts-campo__erro {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-danger);
+}
+
+.ts-campo__controle {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--color-input);
+  border-radius: var(--radius-input);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: 14px var(--font-sans);
+}
+
+.ts-campo__controle::placeholder {
+  color: var(--color-muted);
+}
+
+.ts-campo__controle:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.ts-campo__controle:disabled {
+  background: var(--color-soft);
+  cursor: not-allowed;
+}
+
+.ts-campo__controle[aria-invalid='true'] {
+  border-color: var(--color-danger);
+}

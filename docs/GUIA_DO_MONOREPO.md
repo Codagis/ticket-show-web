@@ -69,6 +69,8 @@ pnpm --filter @ticketshow/organizador dev   # só um app
 | `pnpm --filter <pacote> <comando>` | Roda um comando num projeto só |
 | `pnpm e2e` | Playwright contra os apps rodando. Na primeira vez: `pnpm --filter @ticketshow/e2e exec playwright install chromium` |
 | `pnpm deps:check` / `pnpm deps:fix` | Confere ou corrige o alinhamento das versões (syncpack) |
+| `pnpm estrutura` | Confere se todo componente segue a estrutura da secção 5.1 |
+| `pnpm storybook` | Storybook do `@ticketshow/ui` em http://localhost:6006, com a aba Accessibility (axe) |
 
 ### 5. Regras do dia a dia
 
@@ -91,9 +93,28 @@ pnpm --filter @ticketshow/organizador dev   # só um app
 - **TypeScript estrito:** `strict`, `noUncheckedIndexedAccess` e `exactOptionalPropertyTypes`.
 - **ESLint estrito:** `typescript-eslint` strict e as regras de hooks do React. Sem `any` e sem `!` (non-null assertion): trate o caso nulo.
 - **Visual:**
-  - Tailwind 4 com os tokens do protótipo em `packages/config/tailwind.css` (`bg-accent`, `text-ink`, `text-muted`, `border-line`…);
-  - cada app importa esse CSS; não defina cores avulsas.
+  - tokens do protótipo em `packages/config/tailwind.css`, usados no `style.css` de cada componente como `var(--color-accent)`, `var(--color-muted)`, `var(--radius-card)`…;
+  - o CSS de entrada de cada app importa `@ticketshow/ui/styles.css`; não defina cores avulsas;
+  - antes de criar um componente, veja se já existe no `@ticketshow/ui` (Storybook). Componente novo no `ui` precisa de story: o axe roda sozinho em toda story.
 - **Textos da tela em pt-BR.**
+
+### 5.1 Estrutura de um componente (regra do projeto)
+
+Todo componente, em `packages/*` e em `apps/*`, é uma **pasta com o nome do componente** dentro de `src/componentes/`,
+com exatamente 3 arquivos:
+
+```
+src/componentes/Modal/
+├── index.tsx      só o HTML (JSX): importa ./container e ./style.css; nenhum useState/useEffect/useRef aqui
+├── container.ts   todos os states, funções e lógica, num hook useModal() que o index.tsx chama
+└── style.css      todo o CSS do componente, classes com prefixo ts- (ex.: .ts-modal__titulo) e as variáveis dos tokens
+```
+
+- Sem classes utilitárias do Tailwind no JSX: o visual fica no `style.css`, usando os tokens (`var(--color-accent)`,
+  `var(--radius-card)`…) definidos em `packages/config/tailwind.css`.
+- Componente com state, ref ou efeito leva `'use client';` no topo do `index.tsx` e do `container.ts` (exigência do
+  Next.js no app `cliente`).
+- `pnpm estrutura` confere a regra em todo o monorepo (roda no CI).
 
 ### 6. Integração com o back-end
 
@@ -126,17 +147,18 @@ pnpm --filter @ticketshow/organizador dev   # só um app
 ### 7. Testes
 
 - **Unitários:** Vitest, com os arquivos `*.test.ts` ao lado do código. Rode com `pnpm test`.
+- **Acessibilidade:** no `@ticketshow/ui`, o axe roda em todas as stories, há testes de teclado e o contraste AA dos tokens é conferido.
 - **Ponta a ponta:** Playwright em `e2e/tests/<app>.spec.ts`, com um projeto por app. As portas estão configuradas em `e2e/playwright.config.ts`.
 
 ### 8. CI (`.github/workflows/ci.yml`)
 
-- No **PR**: syncpack, mais lint, tipos, testes e build **só do que mudou** em relação à branch de destino.
+- No **PR**: syncpack, estrutura dos componentes, mais lint, tipos, testes e build **só do que mudou** em relação à branch de destino.
 - Na **`main`**: tudo.
 - **Cache remoto do Turbo:** configure no GitHub o secret `TURBO_TOKEN` e a variável `TURBO_TEAM`. Sem eles o CI funciona, só que mais lento.
 
 ### 9. Pendências conhecidas
 
-- O Vitest está configurado só no `utils`. Os outros projetos ganham o script `test` quando tiverem código.
+- O Vitest está configurado no `utils` e no `ui`. Os outros projetos ganham o script `test` quando tiverem código.
 - Os testes E2E estão escritos, mas ainda não foram executados: os navegadores do Playwright não estão instalados.
 - O cache remoto do Turbo depende do secret e da variável no GitHub.
 - O CORS da API para `localhost:3000–3003` entra no RNF-18, no back-end.

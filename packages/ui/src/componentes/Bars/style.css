@@ -1,0 +1,37 @@
+.ts-barras {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+}
+
+.ts-barras__area {
+  display: flex;
+  align-items: flex-end;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.ts-barras__coluna {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  min-width: 0;
+  height: 100%;
+}
+
+.ts-barras__barra {
+  width: 100%;
+  border-radius: 6px 6px 0 0;
+  background: color-mix(in srgb, var(--color-accent) 45%, #fff);
+}
+
+.ts-barras__barra--destaque {
+  background: var(--color-accent);
+}
+
+.ts-barras__legenda {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--color-muted);
+}

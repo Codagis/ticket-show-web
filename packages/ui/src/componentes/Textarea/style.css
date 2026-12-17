@@ -1,0 +1,7 @@
+.ts-textarea {
+  min-height: 76px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  line-height: 1.5;
+  resize: vertical;
+}

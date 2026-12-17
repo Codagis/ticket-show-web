@@ -1,0 +1,53 @@
+.ts-busca {
+  display: flex;
+  min-width: 0;
+}
+
+.ts-busca__campo {
+  flex: 1;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--color-input);
+  border-right: 0;
+  border-radius: var(--radius-input) 0 0 var(--radius-input);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: 14px var(--font-sans);
+}
+
+.ts-busca__campo::placeholder {
+  color: var(--color-muted);
+}
+
+.ts-busca__campo:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.ts-busca__botao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 46px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 0 var(--radius-input) var(--radius-input) 0;
+  background: var(--color-accent);
+  color: #fff;
+  cursor: pointer;
+}
+
+.ts-busca__botao:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.ts-busca--redonda .ts-busca__campo {
+  padding-left: 16px;
+  border-radius: 99px 0 0 99px;
+}
+
+.ts-busca--redonda .ts-busca__botao {
+  border-radius: 0 99px 99px 0;
+}

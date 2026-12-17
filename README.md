@@ -19,8 +19,27 @@ Playwright. A API é o repositório `ticket-show-ms` (contrato em `GET /v1/opena
 | `packages/config` | ESLint, tsconfig e tokens do Tailwind (do protótipo) | | |
 | `e2e` | Testes ponta a ponta (Playwright) | | |
 
-Pacotes internos se chamam `@ticketshow/<nome>` e entram como `workspace:*`. Os apps e pacotes ainda são
+Pacotes internos se chamam `@ticketshow/<nome>` e entram como `workspace:*`. O CSS de entrada de cada app importa
+`@ticketshow/ui/styles.css` (as variáveis dos tokens); o CSS de cada componente vem junto quando ele é importado. Os apps e pacotes ainda são
 esqueletos: o conteúdo chega no card de cada um.
+
+## Estrutura de um componente (regra do projeto)
+
+Todo componente, em `packages/*` e em `apps/*`, é uma **pasta com o nome do componente** dentro de `src/componentes/`,
+com exatamente 3 arquivos:
+
+```
+src/componentes/Modal/
+├── index.tsx      só o HTML (JSX): importa ./container e ./style.css; nenhum useState/useEffect/useRef aqui
+├── container.ts   todos os states, funções e lógica, num hook useModal() que o index.tsx chama
+└── style.css      todo o CSS do componente, classes com prefixo ts- (ex.: .ts-modal__titulo) e as variáveis dos tokens
+```
+
+- Sem classes utilitárias do Tailwind no JSX: o visual fica no `style.css`, usando os tokens (`var(--color-accent)`,
+  `var(--radius-card)`…) definidos em `packages/config/tailwind.css`.
+- Componente com state, ref ou efeito leva `'use client';` no topo do `index.tsx` e do `container.ts` (exigência do
+  Next.js no app `cliente`).
+- `pnpm estrutura` confere a regra em todo o monorepo (roda no CI).
 
 ## Como rodar
 
@@ -43,6 +62,8 @@ A API e a infraestrutura (Keycloak, Mailpit, simulador de pagamento) sobem pelo 
 | `pnpm turbo run build --filter="...[origin/main]"` | Só o que mudou desde a `main` (e quem depende disso) |
 | `pnpm e2e` | Playwright contra os apps rodando (`pnpm dev`); na primeira vez: `pnpm --filter @ticketshow/e2e exec playwright install chromium` |
 | `pnpm deps:check` / `deps:fix` | Confere/corrige versões alinhadas e exatas (syncpack) |
+| `pnpm estrutura` | Confere a estrutura dos componentes (pasta com `index.tsx`, `container.ts`, `style.css`) |
+| `pnpm storybook` / `pnpm build-storybook` | Storybook do design system (`packages/ui`) em http://localhost:6006 |
 
 ## CI
 

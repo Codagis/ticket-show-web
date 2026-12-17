@@ -11,3 +11,5 @@ minimumReleaseAgeExclude:
   - '@turbo/windows-arm64@2.11.16'
   - react-router@8.5.5
   - turbo@2.11.16
+allowBuilds:
+  esbuild: false

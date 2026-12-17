@@ -1,0 +1,33 @@
+.ts-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ts-skeleton__leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ts-skeleton__linha {
+  height: 16px;
+  border-radius: 6px;
+  background: var(--color-line);
+  animation: ts-skeleton-pulso 1.6s ease-in-out infinite;
+}
+
+@keyframes ts-skeleton-pulso {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-skeleton__linha {
+    animation: none;
+  }
+}

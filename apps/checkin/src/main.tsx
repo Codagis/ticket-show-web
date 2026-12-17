@@ -1,7 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
-import { Inicio } from './Inicio';
+import { Inicio } from './componentes/Inicio';
 import './styles.css';
 
 const raiz = document.getElementById('root');

@@ -1,0 +1,111 @@
+.ts-secao {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.ts-secao__titulo {
+  margin: 0;
+  font: 700 19px var(--font-display);
+}
+
+.ts-secao__texto {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+  white-space: pre-line;
+}
+
+.ts-secao__programacao {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.ts-secao__horario {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--color-soft);
+  font-size: 15px;
+}
+
+.ts-secao__horario dt {
+  font-weight: 700;
+}
+
+.ts-secao__horario dd {
+  margin: 0;
+}
+
+.ts-secao__atracoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ts-secao__atracao {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+}
+
+.ts-secao__atracao span {
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.ts-secao__perguntas {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ts-secao__pergunta {
+  padding: 10px 12px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-input);
+}
+
+.ts-secao__pergunta summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ts-secao__pergunta p {
+  margin: 8px 0 0;
+  line-height: 1.6;
+  color: var(--color-ink-soft);
+}
+
+.ts-secao__itens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ts-secao__item {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 99px;
+  background: var(--color-soft);
+  color: var(--color-ink-soft);
+  font-size: 13px;
+  font-weight: 600;
+}

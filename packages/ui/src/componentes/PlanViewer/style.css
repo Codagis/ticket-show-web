@@ -1,0 +1,92 @@
+.ts-planta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: calc(100vh - 120px);
+}
+
+.ts-planta__topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ts-planta__textos {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ts-planta__titulo {
+  margin: 0;
+  font: 700 22px var(--font-display);
+}
+
+.ts-planta__subtitulo {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.ts-planta__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.ts-planta__zoom {
+  min-width: 52px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.ts-planta__nota {
+  padding: 10px 12px;
+  border-radius: var(--radius-input);
+  background: var(--color-info-bg);
+  color: #173c8f;
+  font-size: 13px;
+}
+
+.ts-planta__area {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 480px;
+  padding: 16px;
+  overflow: auto;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-soft);
+}
+
+.ts-planta__area--livre {
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.ts-planta__area--pdf {
+  padding: 0;
+}
+
+.ts-planta__imagem {
+  border-radius: 6px;
+  background: var(--color-surface);
+  box-shadow: 0 2px 12px rgb(22 22 26 / 10%);
+  transform-origin: center;
+}
+
+.ts-planta__pdf {
+  width: 100%;
+  min-height: calc(100vh - 200px);
+  border: 0;
+}
+
+.ts-planta__dica {
+  font-size: 12px;
+  color: var(--color-muted);
+}

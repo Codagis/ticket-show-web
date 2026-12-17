@@ -1,7 +1,7 @@
 /* Tokens do protótipo (cores, tipografia, raios) compartilhados por todos os apps. */
 @import 'tailwindcss';
 
-@theme {
+@theme static {
   --color-accent: #2f4be0;
   --color-ink: #16161a;
   --color-ink-soft: #3a3a44;
@@ -15,7 +15,7 @@
   --color-danger: #b42318;
   --color-danger-bg: #fdecea;
   --color-danger-line: #f1b8b2;
-  --color-success: #1e7f4f;
+  --color-success: #1d7a4c;
   --color-success-bg: #e7f5ee;
   --color-warning: #8a5a00;
   --color-warning-bg: #fff4dc;

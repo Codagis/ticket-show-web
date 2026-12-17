@@ -1,0 +1,17 @@
+.ts-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  z-index: 60;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.ts-toast__caixa {
+  max-width: calc(100vw - 32px);
+  padding: 14px 20px;
+  border-radius: 12px;
+  background: var(--color-ink);
+  color: #fff;
+  font-size: 14px;
+}

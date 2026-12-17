@@ -1,3 +1,2 @@
-/* CSS do design system: os tokens do @ticketshow/config e as classes usadas pelos componentes deste pacote. */
+/* Tokens (variáveis CSS) e base do Tailwind. O CSS de cada componente vem no style.css da pasta dele. */
 @import '@ticketshow/config/tailwind.css';
-@source './';

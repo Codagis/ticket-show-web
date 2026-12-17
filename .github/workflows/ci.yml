@@ -35,9 +35,11 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Versões alinhadas (syncpack)
         run: pnpm deps:check
+      - name: Estrutura dos componentes (pasta com index.tsx, container.ts e style.css)
+        run: pnpm estrutura
       - name: Só o que mudou no PR
         if: github.event_name == 'pull_request'
-        run: pnpm turbo run lint typecheck test build --filter="...[origin/${{ github.base_ref }}]"
+        run: pnpm turbo run lint typecheck test build build-storybook --filter="...[origin/${{ github.base_ref }}]"
       - name: Tudo na main
         if: github.event_name == 'push'
-        run: pnpm turbo run lint typecheck test build
+        run: pnpm turbo run lint typecheck test build build-storybook

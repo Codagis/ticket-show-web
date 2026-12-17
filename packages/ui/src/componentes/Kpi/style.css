@@ -1,0 +1,38 @@
+.ts-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.ts-kpi__nome {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.ts-kpi__valor {
+  font: 700 26px var(--font-display);
+}
+
+.ts-kpi__sub {
+  font-size: 12px;
+}
+
+.ts-kpi__sub--muted {
+  color: var(--color-muted);
+}
+
+.ts-kpi__sub--success {
+  color: var(--color-success);
+}
+
+.ts-kpi__sub--danger {
+  color: var(--color-danger);
+}
+
+.ts-kpi__sub--warning {
+  color: var(--color-warning);
+}

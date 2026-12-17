@@ -8,18 +8,19 @@ Design system dos apps (RNF-11): React + Tailwind 4 com os tokens do protótipo 
 import { Button, Modal, EventCard } from '@ticketshow/ui';
 ```
 
-No CSS de entrada do app (em vez do `@ticketshow/config/tailwind.css`):
+No CSS de entrada do app:
 
 ```css
 @import '@ticketshow/ui/styles.css';
 ```
 
-Esse arquivo traz os tokens e manda o Tailwind ler as classes deste pacote. O tema do login do Keycloak usa
-`@ticketshow/ui/keycloak.css` (CSS puro, ver o comentário no arquivo).
+Esse arquivo traz as variáveis dos tokens. O CSS de cada componente está no `style.css` da pasta dele e entra no
+app sozinho quando o componente é importado. O tema do login do Keycloak usa `@ticketshow/ui/keycloak.css` (CSS
+puro, ver o comentário no arquivo).
 
 ## Componentes
 
-Button, Input, Textarea, Select, Seg, Switch, Modal, Drawer, Toast, Tag, Tabs, Pager, SearchBox, Kpi, EmptyState,
+Button, Campo (rótulo, dica e erro), Input, Textarea, Select, Seg, Switch, Modal, Drawer, Toast, Tag, Tabs, Pager, SearchBox, Kpi, EmptyState,
 Skeleton, Bars, ProgressBar, EventCard, EventSections, VenueForm, PlanViewer.
 
 - Componentes só desenham: nada aqui chama a API. `VenueForm` entrega os dados em `onEnviar`; `PlanViewer` recebe
@@ -33,7 +34,9 @@ Skeleton, Bars, ProgressBar, EventCard, EventSections, VenueForm, PlanViewer.
 |---|---|
 | `pnpm --filter @ticketshow/ui storybook` | Storybook em http://localhost:6006 (aba Accessibility com o axe) |
 | `pnpm --filter @ticketshow/ui build-storybook` | Gera o Storybook estático em `storybook-static/` |
-| `pnpm --filter @ticketshow/ui test` | Vitest: axe em todas as stories, teclado e contraste dos tokens |
+| `pnpm --filter @ticketshow/ui test` | Vitest: estrutura das pastas, axe em todas as stories, teclado e contraste |
 
-Componente novo: arquivo em `src/componentes`, export no `src/index.ts` e um `*.stories.tsx` (os testes de
-acessibilidade rodam sozinhos em toda story).
+Componente novo: pasta `src/componentes/<Nome>/` com `index.tsx` (HTML), `container.ts` (hook `use<Nome>` com
+states, funções e lógica) e `style.css` (CSS com classes `ts-`); export no `src/index.ts`; story em
+`stories/<Nome>.stories.tsx`. Os testes falham se faltar a story ou se a pasta fugir da estrutura, e o axe roda
+sozinho em toda story.
