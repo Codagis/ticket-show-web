@@ -8,11 +8,25 @@
   },
   "scripts": {
     "lint": "eslint .",
-    "typecheck": "tsc -p tsconfig.json"
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node scripts/contrato.mjs verificar && vitest run",
+    "gerar": "node scripts/contrato.mjs gerar",
+    "atualizar-contrato": "node scripts/contrato.mjs baixar && node scripts/contrato.mjs gerar"
   },
   "devDependencies": {
+    "@tanstack/react-query": "5.108.8",
     "@ticketshow/config": "workspace:*",
     "eslint": "10.17.0",
-    "typescript": "6.0.3"
+    "openapi-typescript": "7.13.0",
+    "react": "19.3.1",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  },
+  "dependencies": {
+    "openapi-fetch": "0.17.0"
+  },
+  "peerDependencies": {
+    "@tanstack/react-query": "5.108.8",
+    "react": "19.3.1"
   }
 }

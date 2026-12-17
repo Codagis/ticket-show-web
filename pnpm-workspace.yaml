@@ -11,5 +11,7 @@ minimumReleaseAgeExclude:
   - '@turbo/windows-arm64@2.11.16'
   - react-router@8.5.5
   - turbo@2.11.16
+  - '@tanstack/query-core@5.108.8'
+  - '@tanstack/react-query@5.108.8'
 allowBuilds:
   esbuild: false

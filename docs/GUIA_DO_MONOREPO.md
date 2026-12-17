@@ -109,7 +109,8 @@ Next, o `page.tsx` só reexporta a página de `src/paginas`. As regras completas
 - **Base da API:** `http://localhost:8081` em dev. Todas as rotas começam com `/v1`, como nos cards.
 - **Contrato:**
   - `GET http://localhost:8081/v1/openapi.json`, com o Swagger UI em `/v1/docs`; só existe em dev e staging;
-  - o `@ticketshow/api` gera os tipos a partir dele com `openapi-typescript`. Se o back mudar um campo, o front deixa de compilar;
+  - o `@ticketshow/api` gera os tipos a partir dele com `openapi-typescript` (`pnpm --filter @ticketshow/api atualizar-contrato`). Se o back mudar um campo, o front deixa de compilar;
+  - o cliente (`criarClienteApi`) já põe token, `X-Request-Id` e `Idempotency-Key`, repete GET em 502/503/504 e transforma todo erro em `ErroApi` (ver `packages/api/README.md`);
   - o CI do back publica o contrato como artefato `openapi`.
 - **Erros:** vêm sempre como `application/problem+json`, com `{ type, title, status, detail, instance, code, fields?, traceId }`.
   - decida **pelo `code`**, nunca pelo texto. Os códigos estão no catálogo `ErrorCode`, por exemplo `PEDIDO_LUGAR_OCUPADO`, `CUPOM_EXPIRADO` e `KYC_PENDENTE`;
