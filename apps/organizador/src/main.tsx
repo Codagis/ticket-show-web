@@ -2,7 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createBrowserRouter, RouterProvider } from 'react-router';
 
-import { Inicio } from './componentes/Inicio';
+import Inicio from './paginas/Inicio';
 import './styles.css';
 
 const router = createBrowserRouter([{ path: '/', element: <Inicio /> }]);

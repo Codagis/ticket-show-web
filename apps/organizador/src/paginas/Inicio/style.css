@@ -1,16 +1,16 @@
-.ts-inicio {
+.ts-pg-inicio {
   max-width: 768px;
   margin: 0 auto;
   padding: 32px;
 }
 
-.ts-inicio__titulo {
+.ts-pg-inicio__titulo {
   margin: 0 0 8px;
   font: 700 24px var(--font-display);
   color: var(--color-ink);
 }
 
-.ts-inicio__texto {
+.ts-pg-inicio__texto {
   margin: 0;
   color: var(--color-muted);
 }

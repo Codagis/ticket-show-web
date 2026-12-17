@@ -69,7 +69,7 @@ pnpm --filter @ticketshow/organizador dev   # só um app
 | `pnpm --filter <pacote> <comando>` | Roda um comando num projeto só |
 | `pnpm e2e` | Playwright contra os apps rodando. Na primeira vez: `pnpm --filter @ticketshow/e2e exec playwright install chromium` |
 | `pnpm deps:check` / `pnpm deps:fix` | Confere ou corrige o alinhamento das versões (syncpack) |
-| `pnpm estrutura` | Confere se todo componente segue a estrutura da secção 5.1 |
+| `pnpm estrutura` | Confere se componentes e páginas seguem a estrutura da secção 5.1 |
 | `pnpm storybook` | Storybook do `@ticketshow/ui` em http://localhost:6006, com a aba Accessibility (axe) |
 
 ### 5. Regras do dia a dia
@@ -98,23 +98,11 @@ pnpm --filter @ticketshow/organizador dev   # só um app
   - antes de criar um componente, veja se já existe no `@ticketshow/ui` (Storybook). Componente novo no `ui` precisa de story: o axe roda sozinho em toda story.
 - **Textos da tela em pt-BR.**
 
-### 5.1 Estrutura de um componente (regra do projeto)
+### 5.1 Estrutura de componentes e páginas
 
-Todo componente, em `packages/*` e em `apps/*`, é uma **pasta com o nome do componente** dentro de `src/componentes/`,
-com exatamente 3 arquivos:
-
-```
-src/componentes/Modal/
-├── index.tsx      só o HTML (JSX): importa ./container e ./style.css; nenhum useState/useEffect/useRef aqui
-├── container.ts   todos os states, funções e lógica, num hook useModal() que o index.tsx chama
-└── style.css      todo o CSS do componente, classes com prefixo ts- (ex.: .ts-modal__titulo) e as variáveis dos tokens
-```
-
-- Sem classes utilitárias do Tailwind no JSX: o visual fica no `style.css`, usando os tokens (`var(--color-accent)`,
-  `var(--radius-card)`…) definidos em `packages/config/tailwind.css`.
-- Componente com state, ref ou efeito leva `'use client';` no topo do `index.tsx` e do `container.ts` (exigência do
-  Next.js no app `cliente`).
-- `pnpm estrutura` confere a regra em todo o monorepo (roda no CI).
+Todo componente e toda página é uma pasta com `index.tsx` (HTML), `container.ts` (lógica) e `style.css` (CSS); no
+Next, o `page.tsx` só reexporta a página de `src/paginas`. As regras completas estão em
+**`docs/NORMAS_DE_DESENVOLVIMENTO.md`** (obrigatório ler antes do primeiro card).
 
 ### 6. Integração com o back-end
 
