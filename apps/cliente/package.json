@@ -11,6 +11,7 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
+    "@ticketshow/auth": "workspace:*",
     "@ticketshow/ui": "workspace:*",
     "@ticketshow/utils": "workspace:*",
     "next": "16.5.2",

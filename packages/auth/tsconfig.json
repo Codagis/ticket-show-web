@@ -1,6 +1,7 @@
 {
-  "extends": "@ticketshow/config/tsconfig/base.json",
+  "extends": "@ticketshow/config/tsconfig/react.json",
   "include": [
-    "src"
+    "src",
+    "vitest.config.ts"
   ]
 }

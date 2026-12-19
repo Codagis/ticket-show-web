@@ -128,7 +128,10 @@ Next, o `page.tsx` só reexporta a página de `src/paginas`. As regras completas
   | 422 | Regra de negócio |
   | 429 | Limite de pedidos |
   | 500 | Erro interno: mostre o `traceId` |
-- **Login:** Keycloak em `http://localhost:8181`. O realm e os clientes chegam no RNF-16; o `@ticketshow/auth`, no RNF-14.
+- **Login:** Keycloak em `http://localhost:8181`, realm `ticket-show` (sobe com o `docker compose` do
+  `ticket-show-ms`). Contas de dev: `ana@demo.com` (participante), `org@demo.com` (organizador, pede TOTP no 1º
+  login), `admin@demo.com`, senha `demo1234`. O `cliente` precisa de `apps/cliente/.env.local` com `AUTH_SEGREDO`
+  (copie o `.env.example`); detalhes no README do `@ticketshow/auth`.
 - **Dinheiro:** vem da API em **centavos inteiros**. Formate com `formatarCentavos`, do `@ticketshow/utils`.
 - **E-mails:** os que a API envia em dev aparecem no Mailpit, em `http://localhost:8026`.
 - **Pagamento:** em dev usa o simulador (cartão aprovado ou recusado, Pix pago). Os cenários estão no README do `ticket-show-ms`.

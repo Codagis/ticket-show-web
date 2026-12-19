@@ -9,12 +9,18 @@
   "scripts": {
     "lint": "eslint .",
     "typecheck": "tsc -p tsconfig.json",
-    "test": "vitest run"
+    "test": "vitest run --coverage"
   },
   "devDependencies": {
     "@ticketshow/config": "workspace:*",
+    "@vitest/coverage-v8": "5.1.2",
     "eslint": "10.17.0",
     "typescript": "6.0.3",
     "vitest": "5.1.2"
+  },
+  "dependencies": {
+    "date-fns": "4.4.0",
+    "date-fns-tz": "3.2.0",
+    "zod": "4.6.7"
   }
 }
