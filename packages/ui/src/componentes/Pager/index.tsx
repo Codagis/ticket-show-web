@@ -12,7 +12,7 @@ export type PagerProps = {
   dark?: boolean;
 };
 
-export function Pager({ page, pages, total, size, onPage, label = 'itens', dark = false }: PagerProps) {
+feat: export function Pager({ page, pages, total, size, onPage, label = 'itens', dark = false }: PagerProps) {
   const { umaPagina, vazio, de, ate, numeros, pulo } = usePager({ page, pages, total, size });
   if (vazio) {
     return null;

@@ -1,1 +1,322 @@
-{"openapi":"3.1.0","info":{"title":"Ticket Show API","description":"API da Ticket Show. Erros seguem o RFC 9457 com o código estável em code (REGRAS §5.2).","version":"v1"},"servers":[{"url":"http://localhost","description":"Generated server url"}],"security":[{"bearer":[]}],"paths":{},"components":{"schemas":{"ApiProblem":{"description":"Erro no formato RFC 9457 (application/problem+json) com o código estável do catálogo.","properties":{"type":{"type":"string","description":"URI do tipo do problema.","example":"about:blank"},"title":{"type":"string","description":"Resumo do erro, para o usuário.","example":"Lugar ocupado"},"status":{"type":"integer","format":"int32","description":"Status HTTP.","example":409},"detail":{"type":"string","description":"Mensagem em pt-BR pronta para mostrar ao usuário.","example":"O lugar C105 acabou de ser ocupado. Escolha outro."},"instance":{"type":"string","description":"Rota que gerou o erro.","example":"/v1/pedidos"},"code":{"type":"string","description":"Código estável do catálogo; o front decide pelo código, nunca pelo texto.","enum":["VALIDACAO","AUTH_NAO_AUTENTICADO","PAGAMENTO_RECUSADO","AUTH_SEM_PERMISSAO","EQUIPE_PAPEL_SEM_ACESSO","COMPRADOR_BLOQUEADO","STAFF_PAUSADO","STAFF_AGUARDANDO","RECURSO_NAO_ENCONTRADO","ESTADO_INVALIDO","PEDIDO_LUGAR_OCUPADO","LOTE_MUDOU","IDEMPOTENCIA_CONFLITO","EVENTO_NAO_A_VENDA","EVENTO_INCOMPLETO","EVENTO_DATA_PASSADA","SESSAO_SEM_NOME","SESSAO_COM_VENDAS","INGRESSO_TIPO_COM_VENDAS","LOTE_NAO_ATIVO","INGRESSO_ESGOTADO","LIMITE_POR_PEDIDO","LUGAR_INVALIDO","RESERVA_EXPIRADA","MEIA_NAO_PERMITIDA","MEIA_DOCUMENTO_OBRIGATORIO","CUPOM_INVALIDO","CUPOM_EXPIRADO","CUPOM_ESGOTADO","CUPOM_NAO_SE_APLICA","FORMA_PAGAMENTO_INDISPONIVEL","PEDIDO_NAO_PENDENTE","PEDIDO_NAO_PAGO","REEMBOLSO_VALOR_INVALIDO","REEMBOLSO_FORA_DO_PRAZO","TRANSFERENCIA_NAO_PERMITIDA","KYC_PENDENTE","SAQUE_VALOR_INVALIDO","SAQUE_SEM_CONTA","ARQUIVO_TIPO_INVALIDO","ARQUIVO_GRANDE_DEMAIS","LIMITE_REQUISICOES","ERRO_INTERNO"]},"fields":{"type":"object","additionalProperties":{"type":"string","description":"Erros por campo (só em VALIDACAO): caminho do campo e mensagem.","example":"{\"itens[0].lugar\":\"Lugar ocupado\"}"},"description":"Erros por campo (só em VALIDACAO): caminho do campo e mensagem.","example":{"itens[0].lugar":"Lugar ocupado"}},"traceId":{"type":"string","description":"Identificador para achar a requisição no log.","example":"4bf92f3577b34da6"}},"required":["code","traceId"]}},"securitySchemes":{"bearer":{"type":"http","description":"Token de acesso emitido pelo Keycloak.","scheme":"bearer","bearerFormat":"JWT"}}}}
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Ticket Show API",
+    "description": "API da Ticket Show. Erros seguem o RFC 9457 com o código estável em code (REGRAS §5.2).",
+    "version": "v1"
+  },
+  "servers": [
+    {
+      "url": "http://localhost",
+      "description": "Generated server url"
+    }
+  ],
+  "security": [
+    {
+      "bearer": []
+    }
+  ],
+  "paths": {
+    "/v1/admin/jobs": {
+      "get": {
+        "tags": [
+          "Admin · Jobs"
+        ],
+        "summary": "Situação dos jobs agendados",
+        "description": "Última execução de cada job, em ordem de nome.",
+        "operationId": "list",
+        "responses": {
+          "200": {
+            "description": "Jobs",
+            "content": {
+              "application/json": {
+                "example": [
+                  {
+                    "job": "expirar-reservas",
+                    "status": "SUCCEEDED",
+                    "startedAt": "2026-12-20T13:00:00Z",
+                    "finishedAt": "2026-12-20T13:00:01.520Z",
+                    "durationMs": 1520,
+                    "processedCount": 42,
+                    "error": null,
+                    "lastSucceededAt": "2026-12-20T13:00:01.520Z"
+                  }
+                ]
+              }
+            }
+          },
+          "400": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                },
+                "example": {
+                  "type": "about:blank",
+                  "title": "Dados inválidos",
+                  "status": 400,
+                  "detail": "Um ou mais campos do pedido são inválidos; ver fields.",
+                  "instance": "/v1/pedidos",
+                  "code": "VALIDACAO",
+                  "fields": {
+                    "comprador.email": "Informe um e-mail válido."
+                  },
+                  "traceId": "4bf92f3577b34da6"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Login necessário",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                },
+                "example": {
+                  "type": "about:blank",
+                  "title": "Login necessário",
+                  "status": 401,
+                  "detail": "Sem login ou com o token expirado.",
+                  "instance": "/v1/pedidos",
+                  "code": "AUTH_NAO_AUTENTICADO",
+                  "traceId": "4bf92f3577b34da6"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sem permissão",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                },
+                "example": {
+                  "type": "about:blank",
+                  "title": "Sem permissão",
+                  "status": 403,
+                  "detail": "O usuário não tem o papel necessário para a ação.",
+                  "instance": "/v1/pedidos",
+                  "code": "AUTH_SEM_PERMISSAO",
+                  "traceId": "4bf92f3577b34da6"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Não encontrado",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                },
+                "example": {
+                  "type": "about:blank",
+                  "title": "Não encontrado",
+                  "status": 404,
+                  "detail": "O recurso não existe ou não pertence a quem pediu.",
+                  "instance": "/v1/pedidos",
+                  "code": "RECURSO_NAO_ENCONTRADO",
+                  "traceId": "4bf92f3577b34da6"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Ação não permitida no estado atual",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                },
+                "example": {
+                  "type": "about:blank",
+                  "title": "Ação não permitida no estado atual",
+                  "status": 409,
+                  "detail": "A ação não é permitida no estado atual do recurso.",
+                  "instance": "/v1/pedidos",
+                  "code": "ESTADO_INVALIDO",
+                  "traceId": "4bf92f3577b34da6"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Organizador não verificado",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                },
+                "example": {
+                  "type": "about:blank",
+                  "title": "Organizador não verificado",
+                  "status": 422,
+                  "detail": "A ação exige organizador verificado.",
+                  "instance": "/v1/pedidos",
+                  "code": "KYC_PENDENTE",
+                  "traceId": "4bf92f3577b34da6"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Muitas requisições",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                },
+                "example": {
+                  "type": "about:blank",
+                  "title": "Muitas requisições",
+                  "status": 429,
+                  "detail": "Limite de pedidos atingido; tentar de novo depois do Retry-After.",
+                  "instance": "/v1/pedidos",
+                  "code": "LIMITE_REQUISICOES",
+                  "traceId": "4bf92f3577b34da6"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erro interno",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblem"
+                },
+                "example": {
+                  "type": "about:blank",
+                  "title": "Erro interno",
+                  "status": 500,
+                  "detail": "Erro inesperado; a mensagem é genérica e o traceId localiza o log.",
+                  "instance": "/v1/pedidos",
+                  "code": "ERRO_INTERNO",
+                  "traceId": "4bf92f3577b34da6"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ApiProblem": {
+        "description": "Erro no formato RFC 9457 (application/problem+json) com o código estável do catálogo.",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "URI do tipo do problema.",
+            "example": "about:blank"
+          },
+          "title": {
+            "type": "string",
+            "description": "Resumo do erro, para o usuário.",
+            "example": "Lugar ocupado"
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Status HTTP.",
+            "example": 409
+          },
+          "detail": {
+            "type": "string",
+            "description": "Mensagem em pt-BR pronta para mostrar ao usuário.",
+            "example": "O lugar C105 acabou de ser ocupado. Escolha outro."
+          },
+          "instance": {
+            "type": "string",
+            "description": "Rota que gerou o erro.",
+            "example": "/v1/pedidos"
+          },
+          "code": {
+            "type": "string",
+            "description": "Código estável do catálogo; o front decide pelo código, nunca pelo texto.",
+            "enum": [
+              "VALIDACAO",
+              "REQUISICAO_INVALIDA",
+              "AUTH_NAO_AUTENTICADO",
+              "PAGAMENTO_RECUSADO",
+              "AUTH_SEM_PERMISSAO",
+              "EQUIPE_PAPEL_SEM_ACESSO",
+              "COMPRADOR_BLOQUEADO",
+              "STAFF_PAUSADO",
+              "STAFF_AGUARDANDO",
+              "RECURSO_NAO_ENCONTRADO",
+              "ESTADO_INVALIDO",
+              "PEDIDO_LUGAR_OCUPADO",
+              "LOTE_MUDOU",
+              "IDEMPOTENCIA_CONFLITO",
+              "EVENTO_NAO_A_VENDA",
+              "EVENTO_INCOMPLETO",
+              "EVENTO_DATA_PASSADA",
+              "SESSAO_SEM_NOME",
+              "SESSAO_COM_VENDAS",
+              "INGRESSO_TIPO_COM_VENDAS",
+              "LOTE_NAO_ATIVO",
+              "INGRESSO_ESGOTADO",
+              "LIMITE_POR_PEDIDO",
+              "LUGAR_INVALIDO",
+              "RESERVA_EXPIRADA",
+              "MEIA_NAO_PERMITIDA",
+              "MEIA_DOCUMENTO_OBRIGATORIO",
+              "CUPOM_INVALIDO",
+              "CUPOM_EXPIRADO",
+              "CUPOM_ESGOTADO",
+              "CUPOM_NAO_SE_APLICA",
+              "FORMA_PAGAMENTO_INDISPONIVEL",
+              "PEDIDO_NAO_PENDENTE",
+              "PEDIDO_NAO_PAGO",
+              "REEMBOLSO_VALOR_INVALIDO",
+              "REEMBOLSO_FORA_DO_PRAZO",
+              "TRANSFERENCIA_NAO_PERMITIDA",
+              "KYC_PENDENTE",
+              "SAQUE_VALOR_INVALIDO",
+              "SAQUE_SEM_CONTA",
+              "ARQUIVO_TIPO_INVALIDO",
+              "ARQUIVO_GRANDE_DEMAIS",
+              "REGRA_NEGOCIO",
+              "LIMITE_REQUISICOES",
+              "ERRO_INTERNO"
+            ]
+          },
+          "fields": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "description": "Erros por campo (só em VALIDACAO): caminho do campo e mensagem.",
+              "example": "{\"itens[0].lugar\":\"Lugar ocupado\"}"
+            },
+            "description": "Erros por campo (só em VALIDACAO): caminho do campo e mensagem.",
+            "example": {
+              "itens[0].lugar": "Lugar ocupado"
+            }
+          },
+          "traceId": {
+            "type": "string",
+            "description": "Identificador para achar a requisição no log.",
+            "example": "4bf92f3577b34da6"
+          }
+        },
+        "required": [
+          "code",
+          "traceId"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "description": "Token de acesso emitido pelo Keycloak.",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}
