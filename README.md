@@ -49,11 +49,21 @@ A API e a infraestrutura (Keycloak, Mailpit, simulador de pagamento) sobem pelo 
 |---|---|
 | `pnpm build` / `lint` / `typecheck` / `test` | Roda a tarefa em todos os pacotes, com cache do Turbo |
 | `pnpm turbo run build --filter="...[origin/main]"` | Só o que mudou desde a `main` (e quem depende disso) |
-| `pnpm e2e` | Playwright contra os apps rodando (`pnpm dev`); na primeira vez: `pnpm --filter @ticketshow/e2e exec playwright install chromium` |
+| `pnpm e2e` | Playwright contra os apps rodando (`pnpm dev`), com axe (WCAG 2.2 AA) em 360, 768 e 1280 px; na primeira vez: `pnpm --filter @ticketshow/e2e exec playwright install chromium` |
 | `pnpm deps:check` / `deps:fix` | Confere/corrige versões alinhadas e exatas (syncpack) |
 | `pnpm comentarios` | Falha se houver comentário no código (normas, secção 4.1) |
 | `pnpm estrutura` | Confere a estrutura de componentes e páginas (pasta com `index.tsx`, `container.ts`, `style.css`) |
 | `pnpm storybook` / `pnpm build-storybook` | Storybook do design system (`packages/ui`) em http://localhost:6006 |
+
+## Acessibilidade e responsividade (RNF-36)
+
+- Meta WCAG 2.2 AA; regras em `docs/NORMAS_DE_DESENVOLVIMENTO.md` (secções 5, 6 e 9).
+- Base global em `packages/config/tailwind.css`: contorno de foco (`:focus-visible`) com o token `accent` em todo
+  elemento focável e `prefers-reduced-motion` desligando animações e transições.
+- `@ticketshow/ui`: `SkipLink` («Pular para o conteúdo») e `LiveRegion` (anúncio de contadores e resultados).
+- `e2e/apoio/acessibilidade.ts`: `testarAcessibilidade('/rota')` roda o axe (`axe-core`, o mesmo do `ui`) com as
+  regras WCAG 2.2 AA em 360, 768 e 1280 px, confere que não há rolagem horizontal, que o primeiro Tab tem foco
+  visível e que o movimento reduzido é respeitado. Já ligado na página inicial dos quatro apps.
 
 ## CI
 

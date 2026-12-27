@@ -23,10 +23,13 @@ pasta dele e entra no app sozinho quando o componente é importado.
 
 ## Componentes
 
-Button, Campo (rótulo, dica e erro), Input, Textarea, Select, Seg, Switch, Modal, Drawer, Toast, Tag, Tabs, Pager, SearchBox, Kpi, EmptyState,
+Button, Campo (rótulo, dica e erro), Input, Textarea, Select, Seg, Switch, Modal, Drawer, Toast, LiveRegion, SkipLink, Tag, Tabs, Pager, SearchBox, Kpi, EmptyState,
 Skeleton, Bars, ProgressBar, EventCard, EventSections, VenueForm, PlanViewer.
 
 - `Toast`: mantenha o componente montado e troque só o `text`; assim o leitor de tela anuncia cada aviso.
+- `LiveRegion`: anúncio para contadores e resultados (`role="status"`; `assertive` vira `role="alert"`;
+  `visuallyHidden` deixa só para o leitor de tela). Como no `Toast`, fica montada e só o `text` muda.
+- `SkipLink`: primeiro elemento do layout, leva ao `#conteudo` (ou ao `target` dado); só aparece quando recebe foco.
 - `VenueForm` tem 3 modos: `novo` (dados + planta), `planta` (só uma nova planta) e `dados` (só nome, endereço e
   cidade).
 - Componentes só desenham: nada aqui chama a API. `VenueForm` entrega os dados em `onEnviar`; `PlanViewer` recebe

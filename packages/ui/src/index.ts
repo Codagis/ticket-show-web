@@ -12,6 +12,8 @@ export { Switch, type SwitchProps } from './componentes/Switch';
 export { Modal, type ModalProps } from './componentes/Modal';
 export { Drawer, type DrawerProps } from './componentes/Drawer';
 export { Toast } from './componentes/Toast';
+export { LiveRegion, type LiveRegionProps } from './componentes/LiveRegion';
+export { SkipLink, type SkipLinkProps } from './componentes/SkipLink';
 export { Tag } from './componentes/Tag';
 export type { TagTone } from './componentes/Tag/container';
 export { Tabs, type TabsProps } from './componentes/Tabs';
