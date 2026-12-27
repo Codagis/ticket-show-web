@@ -176,8 +176,12 @@ inclui JSDoc (`/** */`), comentários de linha (`//`), de bloco (`/* */`), `{/* 
   `var(--radius-card)`… (definidos em `packages/config/tailwind.css`). Cor nova vira token, não valor solto.
 - Estado visual por atributo ARIA quando existir (`[aria-pressed='true']`, `[aria-selected='true']`,
   `[aria-invalid='true']`), em vez de classe extra.
-- Respeite `prefers-reduced-motion` em animações e transições.
+- Respeite `prefers-reduced-motion` em animações e transições. A base (`packages/config/tailwind.css`) já zera a
+  duração de animações e transições quando o sistema pede movimento reduzido; não force duração com `!important`.
 - Mobile primeiro nas telas do participante e do check-in; testar em 360 px de largura.
+- Larguras de referência (RNF-36): o CSS base é o do celular (360 px) e cresce com `@media (min-width: 768px)`
+  (tablet) e `@media (min-width: 1280px)` (computador). Nenhuma tela pode ter rolagem horizontal nessas três
+  larguras (o e2e confere).
 - O CSS de entrada de cada app importa só `@ticketshow/ui/styles.css` (tokens). Fontes são carregadas pelo app,
   hospedadas localmente (sem Google Fonts, por causa da LGPD).
 
@@ -185,13 +189,21 @@ inclui JSDoc (`/** */`), comentários de linha (`//`), de bloco (`/* */`), `{/* 
 
 ## 6. Acessibilidade (critério de aceite de todo card)
 
+- Meta: **WCAG 2.2 AA** (RNF-36). A compra completa e o trabalho do organizador têm de funcionar só com teclado e
+  com leitor de tela (NVDA).
 - Tudo usável só com teclado: ordem de Tab lógica, foco visível (`:focus-visible` com o contorno do token
-  `accent`), nada que só funcione com mouse.
+  `accent`; a base já põe esse contorno em todo elemento focável), nada que só funcione com mouse.
+- Layout de app com cabeçalho ou menu começa com `SkipLink` do `ui` («Pular para o conteúdo») e tem
+  `<main id="conteudo" tabIndex={-1}>`.
 - Elemento clicável é `<button>` ou `<a href>`, nunca `<div onClick>`.
 - Todo campo tem rótulo ligado (`Input`, `Select`, `Textarea` do `ui` já fazem isso); dica e erro ligados por
   `aria-describedby`; erro marcado com `aria-invalid`.
 - Modais e painéis: usar `Modal`/`Drawer` do `ui` (prendem o foco, fecham no Esc e devolvem o foco).
-- Avisos dinâmicos em região `role="status"` (`Toast`) ou `role="alert"` (erros).
+- Avisos dinâmicos em região `role="status"` (`Toast`) ou `role="alert"` (erros). Contadores e resultados que
+  mudam na tela (total de resultados da busca, tempo restante da reserva, lugares escolhidos) usam `LiveRegion`
+  do `ui`, sempre montada, trocando só o `text`; contagem regressiva anuncia em marcos (ex.: a cada minuto), não a
+  cada segundo.
+- Mapa de lugares sempre com a alternativa «Escolher por lista» (RNF-12), com os mesmos lugares e preços.
 - Imagens com `alt` (vazio se decorativas); gráficos com descrição em texto (`Bars` exige `description`).
 - Contraste **AA**: texto ≥ 4,5:1, bordas e controles ≥ 3:1. Use os tokens (já verificados por teste); cor nova
   entra no teste de contraste do `ui`.
@@ -225,6 +237,9 @@ inclui JSDoc (`/** */`), comentários de linha (`//`), de bloco (`/* */`), `{/* 
 - Componente do `ui`: story obrigatória; o axe roda sozinho em todas as stories; comportamento de teclado com
   Testing Library + `user-event`.
 - Fluxos de ponta a ponta (compra, check-in, publicação de evento): Playwright em `e2e/`.
+- Toda página nova entra no e2e com `testarAcessibilidade('<rota>')` (`e2e/apoio/acessibilidade.ts`): axe com as
+  regras WCAG 2.2 AA (inclui contraste, que o jsdom não mede) em 360, 768 e 1280 px, sem rolagem horizontal, foco
+  visível no primeiro Tab e movimento reduzido.
 - Teste que falha é corrigido na causa; nunca apagado, pulado (`.skip`) ou enfraquecido.
 
 ---

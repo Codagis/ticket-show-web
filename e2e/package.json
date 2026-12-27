@@ -12,6 +12,7 @@
     "@playwright/test": "1.66.0",
     "@ticketshow/config": "workspace:*",
     "@types/node": "26.6.12",
+    "axe-core": "4.14.1",
     "eslint": "10.17.0",
     "typescript": "6.0.3"
   }

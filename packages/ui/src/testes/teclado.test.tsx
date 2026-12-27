@@ -3,7 +3,22 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
-import { Button, Drawer, EventSections, Modal, Pager, SearchBox, Seg, Switch, Tabs, VenueForm, dataDoCard, validarPlanta } from '../index';
+import {
+  Button,
+  Drawer,
+  EventSections,
+  LiveRegion,
+  Modal,
+  Pager,
+  SearchBox,
+  Seg,
+  SkipLink,
+  Switch,
+  Tabs,
+  VenueForm,
+  dataDoCard,
+  validarPlanta,
+} from '../index';
 
 function ComModal() {
   const [aberto, setAberto] = useState(false);
@@ -182,5 +197,53 @@ describe('eventos', () => {
       />,
     );
     expect(screen.getAllByRole('heading').map((h) => h.textContent)).toEqual(['Sobre']);
+  });
+});
+
+describe('SkipLink e LiveRegion', () => {
+  it('o SkipLink é o primeiro Tab da página e aponta para o conteúdo', async () => {
+    const usuario = userEvent.setup();
+    render(
+      <>
+        <SkipLink />
+        <nav>
+          <a href="/eventos">Eventos</a>
+        </nav>
+        <main id="conteudo" tabIndex={-1}>
+          Conteúdo
+        </main>
+      </>,
+    );
+    await usuario.tab();
+    const pular = screen.getByRole('link', { name: 'Pular para o conteúdo' });
+    expect(document.activeElement).toBe(pular);
+    expect(pular.getAttribute('href')).toBe('#conteudo');
+  });
+
+  it('o SkipLink aceita outro alvo e outro texto', () => {
+    render(<SkipLink target="lista-de-lugares" label="Pular para a lista de lugares" />);
+    expect(screen.getByRole('link', { name: 'Pular para a lista de lugares' }).getAttribute('href')).toBe('#lista-de-lugares');
+  });
+
+  it('a LiveRegion anuncia com educação por padrão e troca o texto sem desmontar', () => {
+    const { rerender } = render(<LiveRegion text="12 eventos encontrados" />);
+    const regiao = screen.getByRole('status');
+    expect(regiao.getAttribute('aria-live')).toBe('polite');
+    expect(regiao.getAttribute('aria-atomic')).toBe('true');
+    rerender(<LiveRegion text="3 eventos encontrados" />);
+    expect(screen.getByRole('status')).toBe(regiao);
+    expect(regiao.textContent).toBe('3 eventos encontrados');
+  });
+
+  it('a LiveRegion urgente vira alerta e a oculta continua lida pelo leitor de tela', () => {
+    render(
+      <>
+        <LiveRegion text="O lugar acabou de ser vendido" assertive />
+        <LiveRegion text="Restam 4 minutos" visuallyHidden />
+      </>,
+    );
+    expect(screen.getByRole('alert').getAttribute('aria-live')).toBe('assertive');
+    expect(screen.getByRole('status', { name: '' }).className).toContain('ts-anuncio--oculto');
+    expect(screen.getByText('Restam 4 minutos')).toBeTruthy();
   });
 });

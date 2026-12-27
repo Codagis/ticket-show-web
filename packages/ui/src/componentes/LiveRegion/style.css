@@ -1,0 +1,14 @@
+.ts-anuncio {
+  margin: 0;
+  font: 500 14px var(--font-sans);
+  color: var(--color-ink-soft);
+}
+
+.ts-anuncio--oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
