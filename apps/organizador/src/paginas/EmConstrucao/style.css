@@ -1,16 +1,14 @@
-.ts-pg-inicio {
+.ts-pg-em-construcao {
   max-width: 768px;
-  margin: 0 auto;
-  padding: 32px;
 }
 
-.ts-pg-inicio__titulo {
+.ts-pg-em-construcao__titulo {
   margin: 0 0 8px;
   font: 700 24px var(--font-display);
   color: var(--color-ink);
 }
 
-.ts-pg-inicio__texto {
+.ts-pg-em-construcao__texto {
   margin: 0;
   color: var(--color-muted);
 }
