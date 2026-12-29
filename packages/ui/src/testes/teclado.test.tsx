@@ -10,6 +10,7 @@ import {
   LiveRegion,
   Modal,
   Pager,
+  PanelLayout,
   SearchBox,
   Seg,
   SkipLink,
@@ -17,6 +18,7 @@ import {
   Tabs,
   VenueForm,
   dataDoCard,
+  itemAtual,
   validarPlanta,
 } from '../index';
 
@@ -245,5 +247,63 @@ describe('SkipLink e LiveRegion', () => {
     expect(screen.getByRole('alert').getAttribute('aria-live')).toBe('assertive');
     expect(screen.getByRole('status', { name: '' }).className).toContain('ts-anuncio--oculto');
     expect(screen.getByText('Restam 4 minutos')).toBeTruthy();
+  });
+});
+
+describe('PanelLayout', () => {
+  const itens = [
+    { href: '/', label: 'Visão geral', exact: true },
+    { href: '/eventos', label: 'Eventos' },
+  ];
+
+  function painel(caminho: string) {
+    const aoNavegar = vi.fn();
+    const aoSair = vi.fn();
+    render(
+      <PanelLayout brand="Painel" userName="Paula" items={itens} currentPath={caminho} onNavigate={aoNavegar} onSignOut={aoSair}>
+        <h1>Conteúdo</h1>
+      </PanelLayout>,
+    );
+    return { aoNavegar, aoSair };
+  }
+
+  it('marca o item atual: exato na Visão geral e por prefixo nos outros', () => {
+    expect(itemAtual({ href: '/', label: 'Visão geral', exact: true }, '/eventos')).toBe(false);
+    expect(itemAtual({ href: '/eventos', label: 'Eventos' }, '/eventos/e1')).toBe(true);
+    expect(itemAtual({ href: '/eventos', label: 'Eventos' }, '/eventos-antigos')).toBe(false);
+    painel('/eventos/e1');
+    expect(screen.getByRole('link', { name: 'Eventos' }).getAttribute('aria-current')).toBe('page');
+    expect(screen.getByRole('link', { name: 'Visão geral' }).getAttribute('aria-current')).toBeNull();
+  });
+
+  it('clique simples e Enter navegam pelo onNavigate; Ctrl+clique fica com o navegador', async () => {
+    const usuario = userEvent.setup();
+    const { aoNavegar } = painel('/');
+    const eventos = screen.getByRole('link', { name: 'Eventos' });
+
+    await usuario.click(eventos);
+    expect(aoNavegar).toHaveBeenLastCalledWith('/eventos');
+
+    eventos.focus();
+    await usuario.keyboard('{Enter}');
+    expect(aoNavegar).toHaveBeenCalledTimes(2);
+
+    await usuario.keyboard('{Control>}');
+    await usuario.click(eventos);
+    await usuario.keyboard('{/Control}');
+    expect(aoNavegar).toHaveBeenCalledTimes(2);
+  });
+
+  it('começa pelo "Pular para o conteúdo", tem o menu nomeado e o Sair', async () => {
+    const usuario = userEvent.setup();
+    const { aoSair } = painel('/');
+
+    await usuario.tab();
+    expect(document.activeElement).toBe(screen.getByRole('link', { name: 'Pular para o conteúdo' }));
+    expect(screen.getByRole('navigation', { name: 'Menu do painel' })).toBeTruthy();
+    expect(screen.getByRole('main').id).toBe('conteudo');
+
+    await usuario.click(screen.getByRole('button', { name: 'Sair' }));
+    expect(aoSair).toHaveBeenCalledTimes(1);
   });
 });

@@ -24,11 +24,15 @@ pasta dele e entra no app sozinho quando o componente é importado.
 ## Componentes
 
 Button, Campo (rótulo, dica e erro), Input, Textarea, Select, Seg, Switch, Modal, Drawer, Toast, LiveRegion, SkipLink, Tag, Tabs, Pager, SearchBox, Kpi, EmptyState,
-Skeleton, Bars, ProgressBar, EventCard, EventSections, VenueForm, PlanViewer.
+Skeleton, Bars, ProgressBar, EventCard, EventSections, VenueForm, PlanViewer, PanelLayout.
 
 - `Toast`: mantenha o componente montado e troque só o `text`; assim o leitor de tela anuncia cada aviso.
 - `LiveRegion`: anúncio para contadores e resultados (`role="status"`; `assertive` vira `role="alert"`;
   `visuallyHidden` deixa só para o leitor de tela). Como no `Toast`, fica montada e só o `text` muda.
+- `PanelLayout`: layout dos painéis (organizador e admin): topo com marca, usuário e «Sair», menu e
+  `<main id="conteudo">`, com o `SkipLink`. Não depende do router: os itens são `<a href>`, o item de
+  `currentPath` ganha `aria-current="page"`, e o clique simples chama `onNavigate(href)` (Ctrl/⌘+clique abre noutra
+  aba como num link comum). No app: `onNavigate={(rota) => void navigate(rota)}` e `currentPath={useLocation().pathname}`.
 - `SkipLink`: primeiro elemento do layout, leva ao `#conteudo` (ou ao `target` dado); só aparece quando recebe foco.
 - `VenueForm` tem 3 modos: `novo` (dados + planta), `planta` (só uma nova planta) e `dados` (só nome, endereço e
   cidade).

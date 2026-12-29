@@ -14,6 +14,8 @@ export { Drawer, type DrawerProps } from './componentes/Drawer';
 export { Toast } from './componentes/Toast';
 export { LiveRegion, type LiveRegionProps } from './componentes/LiveRegion';
 export { SkipLink, type SkipLinkProps } from './componentes/SkipLink';
+export { PanelLayout, type PanelItem, type PanelLayoutProps } from './componentes/PanelLayout';
+export { itemAtual } from './componentes/PanelLayout/container';
 export { Tag } from './componentes/Tag';
 export type { TagTone } from './componentes/Tag/container';
 export { Tabs, type TabsProps } from './componentes/Tabs';
