@@ -70,7 +70,7 @@ A API e a infraestrutura (Keycloak, Mailpit, simulador de pagamento) sobem pelo 
 - `apps/organizador`: SPA Vite + React Router + TanStack Query, em `produtor.ingressos.com` (dev: porta 3001).
 - Variáveis (`.env.example`): `VITE_KEYCLOAK_ISSUER`, `VITE_DOMINIOS_PERMITIDOS` e `VITE_API_URL` (dev:
   `http://localhost:8081`).
-- Rotas em `src/rotas.tsx`: o layout `LayoutDoPainel` (só para o papel `organizador`) tem o menu Visão geral (`/`),
+- Rotas em `src/rotas.tsx`: o layout `LayoutDoPainel` (só para o papel `organizador`, sobre o `PanelLayout` do `ui`) tem o menu Visão geral (`/`),
   Eventos, Participantes, Cupons, Locais, Check-in, Financeiro e Configurações (`src/areas.ts`). O menu mostra só as
   áreas do papel na equipe (REGRAS §3.1).
 - As áreas vêm de `GET /v1/org/contexto` (`src/contexto.ts`), carregado uma vez pelo `AuthProvider` e guardado no
@@ -82,6 +82,23 @@ A API e a infraestrutura (Keycloak, Mailpit, simulador de pagamento) sobem pelo 
 - Produção: `pnpm --filter @ticketshow/organizador build` gera `dist/` estático. O proxy deve servir os arquivos e
   responder `index.html` para qualquer outra rota (no nginx: `try_files $uri /index.html;`). O `vite preview` já faz
   isso.
+
+## App admin (RNF-09)
+
+- `apps/admin`: SPA Vite + React Router + TanStack Query, em `admin.ingressos.com` (dev: porta 3002), na mesma base
+  do organizador (`PanelLayout` do `ui`, cliente da API em `src/api.ts`, mesmas variáveis no `.env.example`).
+- Só o papel `admin` entra (`RequireRole`). Quem não é admin vê «Acesso restrito», com o botão «Sair e entrar com
+  outra conta». Nenhuma rota do painel monta, por isso nenhuma chamada `/v1/admin/*` sai.
+- 2FA: quem garante é o Keycloak. O papel `admin` herda `segundo-fator`, e o fluxo `navegador ticket-show` exige o
+  TOTP no login (P17). O app não repete a verificação; a API valida o token (RNF-17).
+- Menu (`src/menu.ts`, como no protótipo): Visão geral (`/`), Moderação de eventos, Organizadores, Mapas de
+  locais, Pedidos e reembolsos, Leads, Pagamentos e gateway, E-mails transacionais. P18 (sub-papéis da equipe)
+  segue o padrão: até a fase 9, todo admin vê tudo. Rota desconhecida volta para `/`.
+- Sem indexação: `<meta name="robots" content="noindex, nofollow">` no `index.html` e `public/robots.txt` com
+  `Disallow: /`.
+- Produção: `pnpm --filter @ticketshow/admin build` gera `dist/` estático, servido como o do organizador
+  (`try_files $uri /index.html;`). No proxy, mandar também `X-Robots-Tag: noindex, nofollow`; a restrição por
+  IP/VPN, se for usada, fica no proxy (`allow`/`deny` no nginx).
 
 ## CI
 
