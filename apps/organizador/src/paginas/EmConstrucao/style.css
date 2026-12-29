@@ -1,0 +1,14 @@
+.ts-pg-em-construcao {
+  max-width: 768px;
+}
+
+.ts-pg-em-construcao__titulo {
+  margin: 0 0 8px;
+  font: 700 24px var(--font-display);
+  color: var(--color-ink);
+}
+
+.ts-pg-em-construcao__texto {
+  margin: 0;
+  color: var(--color-muted);
+}

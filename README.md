@@ -65,6 +65,24 @@ A API e a infraestrutura (Keycloak, Mailpit, simulador de pagamento) sobem pelo 
   regras WCAG 2.2 AA em 360, 768 e 1280 px, confere que não há rolagem horizontal, que o primeiro Tab tem foco
   visível e que o movimento reduzido é respeitado. Já ligado na página inicial dos quatro apps.
 
+## App organizador (RNF-08)
+
+- `apps/organizador`: SPA Vite + React Router + TanStack Query, em `produtor.ingressos.com` (dev: porta 3001).
+- Variáveis (`.env.example`): `VITE_KEYCLOAK_ISSUER`, `VITE_DOMINIOS_PERMITIDOS` e `VITE_API_URL` (dev:
+  `http://localhost:8081`).
+- Rotas em `src/rotas.tsx`: o layout `LayoutDoPainel` (só para o papel `organizador`) tem o menu Visão geral (`/`),
+  Eventos, Participantes, Cupons, Locais, Check-in, Financeiro e Configurações (`src/areas.ts`). O menu mostra só as
+  áreas do papel na equipe (REGRAS §3.1).
+- As áreas vêm de `GET /v1/org/contexto` (`src/contexto.ts`), carregado uma vez pelo `AuthProvider` e guardado no
+  cache do TanStack Query (`['org','contexto']`). Um 403 `AUTH_SEM_PERMISSAO` vale como «sem áreas». O tipo da
+  resposta fica no app até o endpoint (T-05.01 Back) entrar no contrato gerado do `@ticketshow/api`. Depois, trocar
+  pelo `paths` gerado.
+- Cada rota passa pelo `RotaDaArea`: quem não tem a área é redirecionado para a primeira área permitida (o «Somente
+  check-in» cai em `/checkin`). Rota desconhecida volta para `/`.
+- Produção: `pnpm --filter @ticketshow/organizador build` gera `dist/` estático. O proxy deve servir os arquivos e
+  responder `index.html` para qualquer outra rota (no nginx: `try_files $uri /index.html;`). O `vite preview` já faz
+  isso.
+
 ## CI
 
 `.github/workflows/ci.yml`: no PR roda lint, tipos, testes e build **só do que mudou** em relação à branch de
